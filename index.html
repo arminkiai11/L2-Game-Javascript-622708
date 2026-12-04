@@ -1,11 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Blackjack</title>
 </head>
+
 <body>
-    
+    <div id="startmenu">
+
+        <h1>Blackjack</h1>
+        <p>Kies het aantal spelers</p>
+
+        <button onclick="kiesSpelers(1)">1 speler</button>
+        <button onclick="kiesSpelers(2)">2 spelers</button>
+        <button onclick="kiesSpelers(3)">3 spelers</button>
+
+    </div>
+
+    <div id="spelersnamen"></div>
+
+
+    <script>
+        let aantalSpelers;
+        let spelers = [];
+
+
+
+        function kiesSpelers(aantal) {
+            aantalSpelers = aantal;
+
+
+            let namen = document.getElementById("spelersnamen");
+
+            namen.innerHTML = "";
+
+            for (let i = 1; i <= aantalSpelers; i++) {
+                namen.innerHTML += `<input type="text" placeholder="Naam speler ${i}">`;
+            }
+
+            namen.innerHTML += `<button onclick="startSpel()">Start spel</button>`;
+
+        }
+
+        function startSpel() {
+            let invoervelden = document.querySelectorAll("#spelersnamen input");
+
+            spelers = [];
+
+            for (let i = 0; i < invoervelden.length; i++) {
+                spelers.push(invoervelden[i].value);
+            }
+
+            console.log(spelers);
+        }
+
+
+
+    </script>
+
 </body>
+
 </html>

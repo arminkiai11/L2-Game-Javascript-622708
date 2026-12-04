@@ -1,0 +1,25 @@
+body {
+    margin: 0;
+    background-color: #103e2c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+#startmenu {
+    text-align: center;
+    margin-top: 150px;
+}
+
+h1 {
+    font-size: 60px;
+    color: gold;
+}
+
+button {
+    padding: 15px 25px;
+    background-color: gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
