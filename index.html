@@ -23,6 +23,20 @@
     <div id="spelersnamen"></div>
 
 
+
+    <div id="speelscherm">
+        <h2>Dealer</h2>
+        <h2 id="huidigespeler"></h2>
+
+        <button>Hit</button>
+        <button>Stand</button>
+
+    </div>
+
+
+
+
+
     <script>
         let aantalSpelers;
         let spelers = [];
@@ -57,6 +71,10 @@
             console.log(spelers);
         }
 
+
+        document.getElementById("startmenu").style.display = "none";
+        document.getElementById("spelersnamen").style.display = "none";
+        document.getElementById("speelscherm").style.display = "block";
 
 
     </script>
