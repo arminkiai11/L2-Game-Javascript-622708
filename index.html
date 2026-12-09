@@ -40,7 +40,7 @@
     <script>
         let aantalSpelers;
         let spelers = [];
-
+        let huidigespeler = 0;
 
 
         function kiesSpelers(aantal) {
@@ -69,12 +69,14 @@
             }
 
             console.log(spelers);
+
+            document.getElementById("startmenu").style.display = "none";
+            document.getElementById("spelersnamen").style.display = "none";
+            document.getElementById("speelscherm").style.display = "block"
+            document.getElementById("huidigespeler").textContent = spelers[huidigespeler];
         }
 
 
-        document.getElementById("startmenu").style.display = "none";
-        document.getElementById("spelersnamen").style.display = "none";
-        document.getElementById("speelscherm").style.display = "block";
 
 
     </script>
