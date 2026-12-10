@@ -28,4 +28,24 @@ button {
 
 #speelscherm {
     display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+#spelersnamen{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#spelersnamen input {
+    width: 90%;
+    max-width: 300px;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    box-sizing: border-box;
 }
