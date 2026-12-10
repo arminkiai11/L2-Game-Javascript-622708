@@ -28,7 +28,9 @@
         <h2>Dealer</h2>
         <h2 id="huidigespeler"></h2>
 
-        <button>Hit</button>
+        <div id="kaarten"></div>
+
+        <button onclick="hit()">Hit</button>
         <button onclick="stand()">Stand</button>
 
     </div>
@@ -44,7 +46,7 @@
         let kaartsoorten = ["Harten", "Ruiten", "Klaveren", "Schoppen"];
         let kaartwaarden = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
         let deck = [];
-
+        let spelerKaarten = [];
 
 
 
@@ -65,56 +67,74 @@
         }
 
         function startSpel() {
-    let invoervelden = document.querySelectorAll("#spelersnamen input");
+            let invoervelden = document.querySelectorAll("#spelersnamen input");
 
-    spelers = [];
+            spelers = [];
 
-    for (let i = 0; i < invoervelden.length; i++) {
-        spelers.push(invoervelden[i].value);
-    }
+            for (let i = 0; i < invoervelden.length; i++) {
+                spelers.push(invoervelden[i].value);
+            }
 
-    console.log(spelers);
+            console.log(spelers);
 
-    document.getElementById("startmenu").style.display = "none";
-    document.getElementById("spelersnamen").style.display = "none";
-    document.getElementById("speelscherm").style.display = "block";
-    document.getElementById("huidigespeler").textContent = spelers[huidigespeler];
+            document.getElementById("startmenu").style.display = "none";
+            document.getElementById("spelersnamen").style.display = "none";
+            document.getElementById("speelscherm").style.display = "block";
+            document.getElementById("huidigespeler").textContent = spelers[huidigespeler];
 
-    maakDeck();
-}
+            maakDeck();
 
+            spelerKaarten.push(pakKaart());
+            spelerKaarten.push(pakKaart());
+            console.log(spelerKaarten);
 
-function stand() {
-    huidigespeler++;
-
-    if (huidigespeler < aantalSpelers) {
-        document.getElementById("huidigespeler").textContent = spelers[huidigespeler];
-    } else {
-        alert("De dealer is aan de beurt");
-    }
-}
-
-
-function maakDeck() {
-    deck = [];
-
-    for (let i = 0; i < kaartsoorten.length; i++) {
-        for (let j = 0; j < kaartwaarden.length; j++) {
-            deck.push(kaartwaarden[j] + " " + kaartsoorten[i]);
+            for (let i = 0; i < spelerKaarten.length; i++) {
+                document.getElementById("kaarten").innerHTML +=
+                    `<div class="kaart">${spelerKaarten[i]}</div>`;
+            }
         }
-    }
-
-    console.log(deck);
-}
 
 
+        function stand() {
+            huidigespeler++;
 
-function pakKaart() {
-    let randomIndex = math.floor(math.random() * deck.length);
+            if (huidigespeler < aantalSpelers) {
+                document.getElementById("huidigespeler").textContent = spelers[huidigespeler];
+            } else {
+                alert("De dealer is aan de beurt");
+            }
+        }
 
-    let kaarten = deck[randomIndex];
-}
 
+        function maakDeck() {
+            deck = [];
+
+            for (let i = 0; i < kaartsoorten.length; i++) {
+                for (let j = 0; j < kaartwaarden.length; j++) {
+                    deck.push(kaartwaarden[j] + " " + kaartsoorten[i]);
+                }
+            }
+
+            console.log(deck);
+        }
+
+
+
+        function pakKaart() {
+            let randomIndex = Math.floor(Math.random() * deck.length);
+
+            let kaart = deck[randomIndex];
+
+            deck.splice(randomIndex, 1);
+
+            return kaart;
+        }
+
+
+        function hit() {
+            spelerKaarten.push(pakKaart());
+            console.log(spelerKaarten);
+        }
 
 
 
