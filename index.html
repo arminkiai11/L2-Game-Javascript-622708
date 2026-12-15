@@ -9,20 +9,17 @@
 </head>
 
 <body>
-    <div id="startmenu">
 
+    <div id="startmenu">
         <h1>Blackjack</h1>
         <p>Kies het aantal spelers</p>
 
         <button onclick="kiesSpelers(1)">1 speler</button>
         <button onclick="kiesSpelers(2)">2 spelers</button>
         <button onclick="kiesSpelers(3)">3 spelers</button>
-
     </div>
 
     <div id="spelersnamen"></div>
-
-
 
     <div id="speelscherm">
         <h2>Dealer</h2>
@@ -32,12 +29,7 @@
 
         <button onclick="hit()">Hit</button>
         <button onclick="stand()">Stand</button>
-
     </div>
-
-
-
-
 
     <script>
         let aantalSpelers;
@@ -49,10 +41,8 @@
         let spelerKaarten = [];
 
 
-
         function kiesSpelers(aantal) {
             aantalSpelers = aantal;
-
 
             let namen = document.getElementById("spelersnamen");
 
@@ -63,8 +53,8 @@
             }
 
             namen.innerHTML += `<button onclick="startSpel()">Start spel</button>`;
-
         }
+
 
         function startSpel() {
             let invoervelden = document.querySelectorAll("#spelersnamen input");
@@ -86,12 +76,10 @@
 
             spelerKaarten.push(pakKaart());
             spelerKaarten.push(pakKaart());
+
             console.log(spelerKaarten);
 
-            for (let i = 0; i < spelerKaarten.length; i++) {
-                document.getElementById("kaarten").innerHTML +=
-                    `<div class="kaart">${spelerKaarten[i]}</div>`;
-            }
+            toonKaarten();
         }
 
 
@@ -119,7 +107,6 @@
         }
 
 
-
         function pakKaart() {
             let randomIndex = Math.floor(Math.random() * deck.length);
 
@@ -133,10 +120,33 @@
 
         function hit() {
             spelerKaarten.push(pakKaart());
+
             console.log(spelerKaarten);
+
+            toonKaarten();
         }
 
 
+        function toonKaarten() {
+            document.getElementById("kaarten").innerHTML = "";
+
+            for (let i = 0; i < spelerKaarten.length; i++) {
+                document.getElementById("kaarten").innerHTML +=
+                    `<div class="kaart">${spelerKaarten[i]}</div>`;
+            }
+        }
+
+        function berekenPunten() {
+            let totaal = 0;
+
+            for (let i = 0; i < spelerKaarten.length; i++) {
+                let waarde = spelerKaarten[i].split(" ")[0];
+
+                totaal += Number(waarde);
+                
+            }
+            console.log(totaal);
+        }
 
     </script>
 
