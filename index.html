@@ -26,6 +26,7 @@
         <h2 id="huidigespeler"></h2>
 
         <div id="kaarten"></div>
+        <div id="punten"></div>
 
         <button onclick="hit()">Hit</button>
         <button onclick="stand()">Stand</button>
@@ -119,12 +120,26 @@
 
 
         function hit() {
+            if (berekenPunten() >= 21) {
+                return;
+            }
+
             spelerKaarten.push(pakKaart());
 
             console.log(spelerKaarten);
 
             toonKaarten();
+
+            let punten = berekenPunten();
+            console.log(punten);
+
+            if (punten > 21) {
+                alert("Too many");
+            } else if (punten === 21) {
+                alert("21 points!");
+            }
         }
+
 
 
         function toonKaarten() {
@@ -134,18 +149,32 @@
                 document.getElementById("kaarten").innerHTML +=
                     `<div class="kaart">${spelerKaarten[i]}</div>`;
             }
+            document.getElementById("punten").textContent = "punten: " + berekenPunten();
         }
 
         function berekenPunten() {
             let totaal = 0;
+            let aantalAzen = 0;
 
             for (let i = 0; i < spelerKaarten.length; i++) {
                 let waarde = spelerKaarten[i].split(" ")[0];
 
-                totaal += Number(waarde);
-                
+                if (waarde === "J" || waarde === "Q" || waarde === "K") {
+                    totaal += 10;
+                } else if (waarde === "A") {
+                    totaal += 11;
+                    aantalAzen++;
+                } else {
+                    totaal += Number(waarde);
+                }
             }
-            console.log(totaal);
+
+            while (totaal > 21 && aantalAzen > 0) {
+                totaal -= 10;
+                aantalAzen--;
+            }
+
+            return totaal;
         }
 
     </script>
